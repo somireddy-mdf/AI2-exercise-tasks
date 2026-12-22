@@ -55,7 +55,7 @@ class PlantWildDataset(Dataset):
         #   Step 2: Build a list of (file_path, label) tuples.
         #           For each class folder, loop over its files. For each file,
         #           store the full path and the integer label from Step 1.
-        #           Store as self.samples.
+        #           Store as self.samples.  ujf
         self.samples = []
         for cls_name in self.classes:
             cls_dir = os.path.join(root_dir, cls_name)
@@ -67,8 +67,7 @@ class PlantWildDataset(Dataset):
         
 
     def __len__(self):
-        # TODO: Return the total number of samples that are stored in self.samples.
-        pass
+        return len(self.samples)
 
     def __getitem__(self, idx):
         """
@@ -89,7 +88,11 @@ class PlantWildDataset(Dataset):
         #           to RGB ensures a consistent 3-channel input.
         #   Step 3: Apply self.transform() if it is not None.
         #   Step 4: Return (image, label).
-        pass
+        img_path, label = self.samples[idx]
+        image = Image.open(img_path).convert("RGB")
+        if self.transform:
+            image = self.transform(image)
+        return image, label
 
 
 # ===========================================================================
